@@ -91,6 +91,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:cen
   align-items:flex-end;
   position:relative;
   z-index:2;
+  min-width:min(40vw,420px);
+  justify-content:center;
 }
 .hero-photo img{
   display:block;
@@ -98,7 +100,27 @@ nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:cen
   max-height:82vh; /* Touch bottom but don't overexpand */
   object-fit:contain;
   filter:saturate(1.05) contrast(1.05);
+  position:relative;
+  z-index:2;
 }
+.tech-orbit{position:absolute;inset:4% -10% 8% -8%;z-index:3;pointer-events:none;}
+.float-logo{position:absolute;width:52px;height:52px;border:1px solid rgba(255,238,210,.24);background:rgba(45,16,4,.46);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;border-radius:14px;box-shadow:0 18px 38px rgba(49,13,0,.22);}
+.float-logo img{width:29px;height:29px;object-fit:contain;max-height:none;filter:none;}
+.float-logo.light img{filter:brightness(0) invert(1) opacity(.92);}
+.float-logo:nth-child(1){left:6%;top:13%;}
+.float-logo:nth-child(2){right:9%;top:20%;}
+.float-logo:nth-child(3){left:0;top:43%;}
+.float-logo:nth-child(4){right:0;top:49%;}
+.float-logo:nth-child(5){left:14%;bottom:14%;}
+.float-logo:nth-child(6){right:13%;bottom:11%;}
+@keyframes softFloat{
+  0%,100%{transform:translate3d(0,0,0) rotate(0deg);}
+  50%{transform:translate3d(0,-12px,0) rotate(3deg);}
+}
+.float-logo{animation:softFloat 5.8s ease-in-out infinite;}
+.float-logo:nth-child(even){animation-delay:-2.4s;}
+.float-logo:nth-child(3n){animation-delay:-3.6s;}
+html.gsap-ready .float-logo{animation:none;}
 
 /* warm dark bottom gradient for text readability */
 .hero-overlay{
@@ -173,26 +195,43 @@ section{padding:110px 56px;border-top:1px solid var(--border);}
 .ach-text{font-size:12px;color:#9a8a76;line-height:1.75;}
 .ach-text strong{color:var(--text);display:block;margin-bottom:5px;font-size:13px;}
 
-/* PROJECTS — 3-col grid */
-.projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
-.proj-card{background:var(--card);padding:36px;position:relative;overflow:hidden;transition:background .3s;}
-.proj-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--gold));transform:scaleX(0);transform-origin:left;transition:transform .4s ease;}
-.proj-card:hover::after{transform:scaleX(1);}
-.proj-card:hover{background:#211e15;}
-.proj-card.featured{border:1px solid rgba(232,160,69,.15);}
-.proj-featured-tag{font-family:var(--mono);font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);background:rgba(232,160,69,.08);border:1px solid rgba(232,160,69,.2);padding:3px 9px;display:inline-block;margin-bottom:12px;}
-.proj-num{font-family:var(--mono);font-size:11px;font-weight:500;color:var(--muted);line-height:1;margin-bottom:16px;transition:color .3s;}
-.proj-card:hover .proj-num{color:var(--accent);}
-.proj-arrow{position:absolute;top:32px;right:32px;font-size:16px;color:var(--border);transition:color .3s;text-decoration:none;}
-.proj-card:hover .proj-arrow{color:var(--accent);}
-.proj-title{font-family:var(--sans);font-size:19px;font-weight:700;color:var(--text);margin-bottom:6px;}
-.proj-subtitle{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:12px;}
-.proj-desc{font-size:12px;color:#7a6a58;line-height:1.8;margin-bottom:20px;}
-.proj-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;}
-.ptag{font-size:9px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--border);color:var(--muted);padding:3px 9px;transition:all .2s;}
-.proj-card:hover .ptag{border-color:rgba(232,160,69,.35);color:var(--accent);}
-.proj-gh{font-family:var(--mono);font-size:10px;color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;gap:6px;border-bottom:1px solid var(--border);padding-bottom:2px;transition:color .2s,border-color .2s;}
-.proj-gh:hover{color:var(--accent);border-color:var(--accent);}
+/* PROJECTS SLIDER */
+.projects-grid{display:none;}
+.project-slider{background:var(--card);border:1px solid var(--border);position:relative;overflow:hidden;}
+.project-slider::before{content:'';position:absolute;inset:0 0 auto 0;height:2px;background:linear-gradient(90deg,var(--accent),var(--gold));z-index:2;}
+.project-slide{display:none;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);min-height:520px;}
+.project-slide.active{display:grid;}
+.project-preview{position:relative;padding:42px;background:radial-gradient(circle at 18% 12%,rgba(232,160,69,.22),transparent 34%),linear-gradient(135deg,#18130d,#0d0b09 58%,#231408);display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.project-preview::after{content:'';position:absolute;inset:12%;border:1px solid rgba(255,255,255,.05);transform:rotate(-4deg);pointer-events:none;}
+.preview-window{width:min(100%,620px);aspect-ratio:16/10;background:#100d0a;border:1px solid rgba(255,255,255,.1);box-shadow:0 34px 90px rgba(0,0,0,.35);position:relative;z-index:1;overflow:hidden;border-radius:8px;}
+.preview-top{height:38px;border-bottom:1px solid rgba(255,255,255,.07);display:flex;align-items:center;gap:7px;padding:0 14px;background:rgba(255,255,255,.03);}
+.preview-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);}
+.preview-dot:nth-child(2){background:var(--gold);}
+.preview-dot:nth-child(3){background:var(--green);}
+.preview-body{height:calc(100% - 38px);padding:34px;display:grid;grid-template-columns:1fr .72fr;gap:22px;align-items:center;background:linear-gradient(135deg,rgba(232,160,69,.08),transparent);}
+.preview-title{font-family:var(--sans);font-size:clamp(28px,4vw,54px);font-weight:800;line-height:.92;letter-spacing:-.03em;color:var(--text);}
+.preview-sub{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:12px;}
+.preview-panel{display:grid;gap:10px;}
+.preview-line{height:12px;background:rgba(255,255,255,.08);border-radius:999px;}
+.preview-line:nth-child(2){width:76%;}
+.preview-line:nth-child(3){width:58%;}
+.preview-card{height:92px;border:1px solid rgba(232,160,69,.18);background:rgba(232,160,69,.08);border-radius:8px;margin-top:10px;}
+.project-info{padding:48px;display:flex;flex-direction:column;justify-content:center;border-left:1px solid var(--border);}
+.project-count{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.14em;text-transform:uppercase;margin-bottom:18px;}
+.proj-featured-tag{font-family:var(--mono);font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);background:rgba(232,160,69,.08);border:1px solid rgba(232,160,69,.2);padding:3px 9px;display:inline-block;margin-bottom:14px;align-self:flex-start;}
+.proj-title{font-family:var(--sans);font-size:clamp(32px,4vw,54px);font-weight:800;color:var(--text);line-height:1;margin-bottom:10px;letter-spacing:-.03em;}
+.proj-subtitle{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:18px;}
+.proj-desc{font-size:13px;color:#9a8a76;line-height:1.85;margin-bottom:26px;}
+.proj-tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:30px;}
+.ptag{font-size:9px;letter-spacing:.12em;text-transform:uppercase;border:1px solid rgba(232,160,69,.22);color:var(--accent);padding:4px 10px;border-radius:999px;}
+.proj-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.proj-gh{font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--bg);background:var(--accent);text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:6px;transition:background .2s,transform .15s;}
+.proj-gh:hover{background:#f0c070;transform:translateX(3px);}
+.project-nav{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:18px;padding:22px 48px;border-top:1px solid var(--border);background:#15120d;}
+.project-btn{width:42px;height:42px;border:1px solid var(--border);background:transparent;color:var(--text);font-size:18px;cursor:pointer;border-radius:6px;transition:border-color .2s,color .2s,background .2s;}
+.project-btn:hover{border-color:var(--accent);color:var(--accent);background:rgba(232,160,69,.06);}
+.project-range{width:100%;accent-color:var(--accent);cursor:pointer;}
+.project-track-label{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;}
 
 /* SKILLS */
 .skills-layout{display:grid;grid-template-columns:280px 1fr;gap:64px;}
@@ -206,10 +245,13 @@ section{padding:110px 56px;border-top:1px solid var(--border);}
 .skills-groups{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
 .sk-group{background:var(--card);padding:28px;}
 .sk-gtitle{font-family:var(--sans);font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--border);}
-.sk-item{font-size:12px;color:var(--muted);padding:7px 0;border-bottom:1px solid rgba(255,255,255,.02);display:flex;align-items:center;gap:10px;transition:color .2s;}
-.sk-item:hover{color:var(--text);}
-.sk-item::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--border);flex-shrink:0;transition:background .2s;}
-.sk-item:hover::before{background:var(--accent);}
+.sk-icons{display:grid;grid-template-columns:repeat(4,minmax(42px,1fr));gap:12px;}
+.sk-item{height:52px;border:1px solid rgba(255,255,255,.04);background:#15120d;display:flex;align-items:center;justify-content:center;transition:transform .18s ease,border-color .2s,background .2s;position:relative;border-radius:6px;}
+.sk-item:hover{transform:translateY(-2px);border-color:rgba(232,160,69,.35);background:#211e15;}
+.sk-logo{width:28px;height:28px;object-fit:contain;display:block;filter:saturate(.95);}
+.sk-logo.light{filter:brightness(0) invert(1) opacity(.9);}
+.sk-mark{width:30px;height:30px;border-radius:8px;background:var(--border);color:var(--accent);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:0;}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
 
 /* CERTS */
 .certs-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;}
@@ -261,7 +303,11 @@ footer a{color:var(--accent);text-decoration:none;}
   nav{padding:18px 24px;} .nr{display:none;}
   #hero{padding:0 24px; align-items:center; min-height:auto; padding-top:120px; padding-bottom:60px;}
   .hero-wrapper{flex-direction:column; align-items:center; gap:40px; text-align:center;}
+  .hero-photo{min-width:0;width:min(88vw,360px);}
   .hero-photo img{max-height:45vh; max-width:100%;}
+  .tech-orbit{inset:0 -6% 4% -6%;}
+  .float-logo{width:42px;height:42px;border-radius:12px;}
+  .float-logo img{width:24px;height:24px;}
   .hero-content{padding-bottom:0; text-align:center; max-width:100%;}
   .hero-eyebrow{justify-content:center;}
   .hero-btns{justify-content:center;}
@@ -270,7 +316,13 @@ footer a{color:var(--accent);text-decoration:none;}
   .about-grid,.skills-layout,.contact-inner,.resume-grid{grid-template-columns:1fr;gap:32px;}
   .resume-left-panel{padding:28px;}
   .about-details{border-left:none;padding-left:0;border-top:1px solid var(--border);padding-top:32px;}
-  .projects-grid{grid-template-columns:1fr;}
+  .project-slide{grid-template-columns:1fr;min-height:auto;}
+  .project-info{border-left:none;border-top:1px solid var(--border);padding:32px;}
+  .project-preview{padding:24px;min-height:320px;}
+  .preview-body{grid-template-columns:1fr;padding:24px;}
+  .preview-panel{display:none;}
+  .project-nav{grid-template-columns:auto 1fr auto;padding:18px 20px;}
+  .project-track-label{grid-column:1 / -1;text-align:center;}
   .achievements-list,.certs-grid,.skills-groups{grid-template-columns:1fr;}
   .hero-stats-row{justify-content:center;}
   footer{flex-direction:column;gap:10px;text-align:center;}
@@ -298,11 +350,18 @@ footer a{color:var(--accent);text-decoration:none;}
   <div class="hero-overlay"></div>
   <div class="hero-wrapper">
     <div class="hero-photo">
+      <div class="tech-orbit" aria-hidden="true">
+        <span class="float-logo" data-float-logo><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt=""/></span>
+        <span class="float-logo" data-float-logo><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt=""/></span>
+        <span class="float-logo" data-float-logo><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt=""/></span>
+        <span class="float-logo light" data-float-logo><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg" alt=""/></span>
+        <span class="float-logo" data-float-logo><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt=""/></span>
+        <span class="float-logo" data-float-logo><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" alt=""/></span>
+      </div>
       <img src="hero_nobg.png" alt="Pawandeep Singh"/>
     </div>
     <div class="hero-content">
       <div class="hero-eyebrow">
-        <div class="dot-avail"></div>
         <span>Open to opportunities &middot; 2026</span>
       </div>
       <h1 class="hero-name">Pawandeep<br><span class="accent">Singh</span></h1>
@@ -339,7 +398,7 @@ footer a{color:var(--accent);text-decoration:none;}
       <div class="detail-row"><span class="dk">Location</span><span class="dv">Mohali, Punjab, India</span></div>
       <div class="detail-row"><span class="dk">Phone</span><span class="dv">+91 9359093781</span></div>
       <div class="detail-row"><span class="dk">Email</span><span class="dv">pawandeepsingh7897@gmail.com</span></div>
-      <div class="detail-row"><span class="dk">Status</span><span class="dv"><span class="status-dot"></span>Available for roles</span></div>
+      <div class="detail-row"><span class="dk">Status</span><span class="dv">Available for roles</span></div>
     </div>
   </div>
 </section>
@@ -359,8 +418,18 @@ footer a{color:var(--accent);text-decoration:none;}
 <!-- PROJECTS -->
 <section id="projects">
   <div class="sec-label">Selected Work</div>
-  <h2 class="sec-title">8 projects,<br>all <em>real code</em></h2>
+  <h2 class="sec-title">9 projects,<br>all <em>real code</em></h2>
   <div class="projects-grid">
+
+    <div class="proj-card featured reveal">
+      <div class="proj-featured-tag">★ New</div>
+      <a href="https://github.com/BE77ION/AuraFlow" target="_blank" class="proj-arrow">↗</a>
+      <div class="proj-subtitle">Full-Stack · MERN</div>
+      <div class="proj-title">AuraFlow</div>
+      <p class="proj-desc">Premium team task management platform with project Kanban boards, JWT authentication, role-based access control, threaded task comments, real-time stats, profile customization, and a glassmorphic dark-mode React interface.</p>
+      <div class="proj-tags"><span class="ptag">React 19</span><span class="ptag">Node.js</span><span class="ptag">Express 5</span><span class="ptag">MongoDB</span><span class="ptag">JWT</span><span class="ptag">RBAC</span></div>
+      <a href="https://github.com/BE77ION/AuraFlow" target="_blank" class="proj-gh">View on GitHub</a>
+    </div>
 
     <div class="proj-card featured reveal">
       <div class="proj-featured-tag">★ Featured</div>
@@ -454,12 +523,73 @@ footer a{color:var(--accent);text-decoration:none;}
       </div>
     </div>
     <div class="skills-groups reveal rd1">
-      <div class="sk-group"><div class="sk-gtitle">Languages</div><div class="sk-item">C++</div><div class="sk-item">Python</div><div class="sk-item">Java</div><div class="sk-item">JavaScript</div></div>
-      <div class="sk-group"><div class="sk-gtitle">Web / MERN</div><div class="sk-item">React.js</div><div class="sk-item">Node.js</div><div class="sk-item">Express.js</div><div class="sk-item">MongoDB</div></div>
-      <div class="sk-group"><div class="sk-gtitle">Data & Tools</div><div class="sk-item">SQL</div><div class="sk-item">Power BI</div><div class="sk-item">Pandas</div><div class="sk-item">Big Data Analytics</div></div>
-      <div class="sk-group"><div class="sk-gtitle">CS Fundamentals</div><div class="sk-item">DSA</div><div class="sk-item">OOP</div><div class="sk-item">Operating Systems</div><div class="sk-item">DBMS</div></div>
-      <div class="sk-group"><div class="sk-gtitle">Dev Tools</div><div class="sk-item">Git & GitHub</div><div class="sk-item">VS Code</div><div class="sk-item">Postman</div><div class="sk-item">WebSockets</div></div>
-      <div class="sk-group"><div class="sk-gtitle">Design & Flow</div><div class="sk-item">Responsive UI</div><div class="sk-item">Figma</div><div class="sk-item">REST APIs</div><div class="sk-item">Agile Method</div></div>
+      <div class="sk-group">
+        <div class="sk-gtitle">Languages</div>
+        <div class="sk-icons">
+          <div class="sk-item" title="C++"><img class="sk-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="C++ logo"/></div>
+          <div class="sk-item" title="Python"><img class="sk-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python logo"/></div>
+          <div class="sk-item" title="Java"><img class="sk-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java logo"/></div>
+          <div class="sk-item" title="JavaScript"><img class="sk-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript logo"/></div>
+        </div>
+      </div>
+      <div class="sk-group">
+        <div class="sk-gtitle">Web / MERN</div>
+        <div class="sk-icons">
+          <div class="sk-item" title="React"><img class="sk-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React logo"/></div>
+          <div class="sk-item" title="Node.js"><img class="sk-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js logo"/></div>
+          <div class="sk-item" title="Express.js"><img class="sk-logo light" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg" alt="Express.js logo"/></div>
+          <div class="sk-item" title="MongoDB"><img class="sk-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" alt="MongoDB logo"/></div>
+        </div>
+      </div>
+      <div class="sk-group">
+        <div class="sk-gtitle">Data & Tools</div>
+        <div class="sk-icons">
+          <div class="sk-item" title="SQL"><img class="sk-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="SQL logo"/></div>
+          <div class="sk-item" title="Power BI">
+            <svg class="sk-logo" viewBox="0 0 32 32" role="img" aria-label="Power BI logo">
+              <rect x="4" y="15" width="5" height="11" rx="2" fill="#f2c811"/>
+              <rect x="11" y="10" width="5" height="16" rx="2" fill="#e6b10e"/>
+              <rect x="18" y="6" width="5" height="20" rx="2" fill="#c99500"/>
+              <rect x="25" y="2" width="5" height="24" rx="2" fill="#a77b00"/>
+            </svg>
+          </div>
+          <div class="sk-item" title="Pandas"><img class="sk-logo light" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg" alt="Pandas logo"/></div>
+          <div class="sk-item" title="Big Data Analytics"><span class="sk-mark" aria-hidden="true">BD</span><span class="sr-only">Big Data Analytics</span></div>
+        </div>
+      </div>
+      <div class="sk-group">
+        <div class="sk-gtitle">CS Fundamentals</div>
+        <div class="sk-icons">
+          <div class="sk-item" title="Data Structures and Algorithms"><span class="sk-mark" aria-hidden="true">DSA</span><span class="sr-only">Data Structures and Algorithms</span></div>
+          <div class="sk-item" title="Object-Oriented Programming"><span class="sk-mark" aria-hidden="true">OOP</span><span class="sr-only">Object-Oriented Programming</span></div>
+          <div class="sk-item" title="Operating Systems"><span class="sk-mark" aria-hidden="true">OS</span><span class="sr-only">Operating Systems</span></div>
+          <div class="sk-item" title="Database Management Systems"><span class="sk-mark" aria-hidden="true">DB</span><span class="sr-only">Database Management Systems</span></div>
+        </div>
+      </div>
+      <div class="sk-group">
+        <div class="sk-gtitle">Dev Tools</div>
+        <div class="sk-icons">
+          <div class="sk-item" title="GitHub"><img class="sk-logo light" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub logo"/></div>
+          <div class="sk-item" title="VS Code"><img class="sk-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" alt="VS Code logo"/></div>
+          <div class="sk-item" title="Postman"><img class="sk-logo" src="https://cdn.simpleicons.org/postman/FF6C37" alt="Postman logo"/></div>
+          <div class="sk-item" title="MS Office">
+            <svg class="sk-logo" viewBox="0 0 32 32" role="img" aria-label="MS Office logo">
+              <path d="M17.2 2.4 6.5 6.2v19.6l10.7 3.8 8.3-2.9V5.3l-8.3-2.9Z" fill="#d83b01"/>
+              <path d="M17.2 2.4v27.2l8.3-2.9V5.3l-8.3-2.9Z" fill="#f25022"/>
+              <path d="M9.5 10.2 17.2 7v18l-7.7-3.2V10.2Z" fill="#fff" opacity=".22"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="sk-group">
+        <div class="sk-gtitle">Design & Flow</div>
+        <div class="sk-icons">
+          <div class="sk-item" title="Responsive UI"><span class="sk-mark" aria-hidden="true">UI</span><span class="sr-only">Responsive UI</span></div>
+          <div class="sk-item" title="Figma"><img class="sk-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" alt="Figma logo"/></div>
+          <div class="sk-item" title="REST APIs"><span class="sk-mark" aria-hidden="true">API</span><span class="sr-only">REST APIs</span></div>
+          <div class="sk-item" title="Agile Method"><span class="sk-mark" aria-hidden="true">AG</span><span class="sr-only">Agile Method</span></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -545,12 +675,67 @@ footer a{color:var(--accent);text-decoration:none;}
 </section>
 
 <footer>
-  <span>© 2026 Pawandeep Singh. Designed & coded from scratch.</span>
   <span style="color:var(--accent)">BE77ION</span>
   <span><a href="https://github.com/BE77ION" target="_blank">GitHub</a> · <a href="https://linkedin.com/in/pawan2003" target="_blank">LinkedIn</a> · <a href="https://leetcode.com/u/BE77ION" target="_blank">LeetCode</a></span>
 </footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script>
+const oldProjectGrid=document.querySelector('.projects-grid');
+if(oldProjectGrid){
+  const escapeHTML=str=>(str||'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const priority={AuraFlow:0,CodeRoom:1};
+  const liveLinks={
+    AuraFlow:'https://auraflow-app.up.railway.app/auth',
+    CodeRoom:'https://code-room-iota.vercel.app/'
+  };
+  const cards=[...oldProjectGrid.querySelectorAll('.proj-card')].sort((a,b)=>{
+    const at=a.querySelector('.proj-title')?.textContent.trim()||'';
+    const bt=b.querySelector('.proj-title')?.textContent.trim()||'';
+    return (priority[at]??99)-(priority[bt]??99);
+  });
+  const slider=document.createElement('div');
+  slider.className='project-slider reveal';
+  slider.dataset.projectSlider='';
+  slider.innerHTML=cards.map((card,i)=>{
+    const title=card.querySelector('.proj-title')?.textContent.trim()||`Project ${i+1}`;
+    const subtitle=card.querySelector('.proj-subtitle')?.textContent.trim().replace(/Â·/g,'/').replace(/·/g,'/')||'Selected Project';
+    const desc=card.querySelector('.proj-desc')?.textContent.trim()||'';
+    const link=liveLinks[title]||card.querySelector('.proj-gh')?.getAttribute('href')||card.querySelector('a')?.getAttribute('href')||'#';
+    const linkLabel=liveLinks[title]?'View Live Site -&gt;':'View on GitHub -&gt;';
+    const tags=[...card.querySelectorAll('.ptag')].map(tag=>`<span class="ptag">${escapeHTML(tag.textContent.trim())}</span>`).join('');
+    const featured=card.querySelector('.proj-featured-tag')?'<div class="proj-featured-tag">Featured</div>':'';
+    return `
+      <article class="project-slide${i===0?' active':''}">
+        <div class="project-preview">
+          <div class="preview-window">
+            <div class="preview-top"><span class="preview-dot"></span><span class="preview-dot"></span><span class="preview-dot"></span></div>
+            <div class="preview-body">
+              <div><div class="preview-sub">${escapeHTML(subtitle)}</div><div class="preview-title">${escapeHTML(title)}</div></div>
+              <div class="preview-panel"><span class="preview-line"></span><span class="preview-line"></span><span class="preview-line"></span><div class="preview-card"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="project-info">
+          <div class="project-count">${String(i+1).padStart(2,'0')} / ${String(cards.length).padStart(2,'0')}</div>
+          ${featured}
+          <div class="proj-subtitle">${escapeHTML(subtitle)}</div>
+          <div class="proj-title">${escapeHTML(title)}</div>
+          <p class="proj-desc">${escapeHTML(desc)}</p>
+          <div class="proj-tags">${tags}</div>
+          <div class="proj-actions"><a href="${escapeHTML(link)}" target="_blank" class="proj-gh" rel="noopener">${linkLabel}</a></div>
+        </div>
+      </article>`;
+  }).join('')+`
+    <div class="project-nav">
+      <button class="project-btn" type="button" data-project-prev aria-label="Previous project">&#8592;</button>
+      <input class="project-range" type="range" min="0" max="${Math.max(cards.length-1,0)}" value="0" aria-label="Project slider" data-project-range/>
+      <button class="project-btn" type="button" data-project-next aria-label="Next project">&#8594;</button>
+      <div class="project-track-label" data-project-label>01 / ${String(cards.length).padStart(2,'0')}</div>
+    </div>`;
+  oldProjectGrid.before(slider);
+}
+
 const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:.08});
 document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 document.querySelectorAll('[data-target]').forEach(el=>{
@@ -558,6 +743,50 @@ document.querySelectorAll('[data-target]').forEach(el=>{
   let c=0,inc=t/40;
   const tm=setInterval(()=>{c+=inc;if(c>=t){c=t;clearInterval(tm);}el.textContent=Math.floor(c)+sfx;},30);
 });
+
+if (window.gsap) {
+  document.documentElement.classList.add('gsap-ready');
+  gsap.set('[data-float-logo]', { transformOrigin: '50% 50%' });
+  gsap.to('[data-float-logo]', {
+    y: (i) => i % 2 ? 18 : -18,
+    x: (i) => i % 3 === 0 ? 10 : -10,
+    rotation: (i) => i % 2 ? 7 : -7,
+    duration: (i) => 3.4 + i * .28,
+    ease: 'sine.inOut',
+    repeat: -1,
+    yoyo: true,
+    stagger: .16
+  });
+  gsap.from('[data-float-logo]', {
+    scale: .55,
+    opacity: 0,
+    duration: .75,
+    ease: 'back.out(1.7)',
+    stagger: .08,
+    delay: .35
+  });
+}
+
+const projectSlider=document.querySelector('[data-project-slider]');
+if(projectSlider){
+  const slides=[...projectSlider.querySelectorAll('.project-slide')];
+  const range=projectSlider.querySelector('[data-project-range]');
+  const label=projectSlider.querySelector('[data-project-label]');
+  let active=0;
+  const showProject=index=>{
+    active=(index+slides.length)%slides.length;
+    slides.forEach((slide,i)=>slide.classList.toggle('active',i===active));
+    if(range)range.value=active;
+    if(label)label.textContent=`${String(active+1).padStart(2,'0')} / ${String(slides.length).padStart(2,'0')}`;
+    if(window.gsap){
+      gsap.fromTo(slides[active].querySelector('.preview-window'),{y:18,opacity:.45,scale:.98},{y:0,opacity:1,scale:1,duration:.45,ease:'power2.out'});
+      gsap.fromTo(slides[active].querySelector('.project-info'),{x:18,opacity:.45},{x:0,opacity:1,duration:.45,ease:'power2.out'});
+    }
+  };
+  projectSlider.querySelector('[data-project-prev]')?.addEventListener('click',()=>showProject(active-1));
+  projectSlider.querySelector('[data-project-next]')?.addEventListener('click',()=>showProject(active+1));
+  range?.addEventListener('input',e=>showProject(+e.target.value));
+}
 
 // Contact Form Handler (Option 1)
 document.querySelector('.form-submit').addEventListener('click', () => {
